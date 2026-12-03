@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: calorie_tracker_load
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: load-local-only
+    ports:
+      - "127.0.0.1:55433:5432"
+    volumes:
+      - load-data:/var/lib/postgresql/data
+      - ../../database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ../../backend/database/migrations/001_release_diary.sql:/docker-entrypoint-initdb.d/02-release-diary.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d calorie_tracker_load"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+volumes:
+  load-data:
