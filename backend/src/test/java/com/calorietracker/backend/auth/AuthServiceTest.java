@@ -1,5 +1,9 @@
 package com.calorietracker.backend.auth;
 import com.calorietracker.backend.auth.dto.LoginRequest;
+import com.calorietracker.backend.auth.dto.RegisterRequest;
+import com.calorietracker.backend.auth.dto.RegisterResponse;
+import org.mockito.ArgumentCaptor;
+import org.springframework.dao.DataIntegrityViolationException;
 import com.calorietracker.backend.config.JwtProperties;
 import com.calorietracker.backend.common.NotFoundException;
 import com.calorietracker.backend.user.*;
@@ -34,5 +38,38 @@ class AuthServiceTest {
         verifyNoInteractions(jwt);
     }
     @Test void returnsCurrentUser() { when(repo.findById(7L)).thenReturn(Optional.of(user())); assertNotNull(service.me(7L)); }
+    @Test
+    void registrationStoresNormalizedEmailAndPasswordHash() {
+        when(encoder.encode("password")).thenReturn("hash");
+        when(repo.saveAndFlush(any(User.class))).thenReturn(user());
+
+        var response = service.register(new RegisterRequest(" TEST@Example.com ", "password"));
+
+        var saved = ArgumentCaptor.forClass(User.class);
+        verify(repo).saveAndFlush(saved.capture());
+        assertEquals("test@example.com", saved.getValue().getEmail());
+        assertEquals("hash", saved.getValue().getPasswordHash());
+        assertEquals(new RegisterResponse(7L, "test@example.com"), response);
+    }
+
+    @Test
+    void duplicateEmailIsRejectedBeforeSaving() {
+        when(repo.existsByEmail("test@example.com")).thenReturn(true);
+        var request = new RegisterRequest(" TEST@example.com ", "password");
+
+        assertThrows(EmailAlreadyExistsException.class, () -> service.register(request));
+
+        verifyNoInteractions(encoder);
+        verify(repo, never()).saveAndFlush(any());
+    }
+
+    @Test
+    void concurrentRegistrationReturnsTheSameDuplicateEmailError() {
+        when(repo.saveAndFlush(any(User.class)))
+                .thenThrow(new DataIntegrityViolationException("duplicate email"));
+        var request = new RegisterRequest("test@example.com", "password");
+
+        assertThrows(EmailAlreadyExistsException.class, () -> service.register(request));
+    }
     @Test void rejectsMissingUser() { when(repo.findById(7L)).thenReturn(Optional.empty()); assertThrows(NotFoundException.class, () -> service.me(7L)); }
 }
