@@ -1,0 +1,10 @@
+node_modules
+.git
+target
+*.md
+.idea
+.vscode
+.env
+*.log
+Dockerfile
+docker-compose.yml
