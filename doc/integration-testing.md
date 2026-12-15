@@ -25,7 +25,3 @@
 ```bash
 bash tests/integration/run.sh
 ```
-
-[Инструкция](../tests/integration/README.md) ·
-[Тест](../tests/integration/test_diary.py) ·
-[Результат](../tests/integration/results/latest.json)
