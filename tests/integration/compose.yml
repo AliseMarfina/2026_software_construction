@@ -1,0 +1,42 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: calorie_tracker_integration
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: integration-only
+    tmpfs:
+      - /var/lib/postgresql/data
+    volumes:
+      - ../../database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d calorie_tracker_integration"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+  backend:
+    image: maven:3.9-eclipse-temurin-21
+    working_dir: /workspace
+    volumes:
+      - ../../backend:/workspace
+      - maven-cache:/root/.m2
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/calorie_tracker_integration
+      DB_USER: postgres
+      DB_PASSWORD: integration-only
+    command: ["mvn", "-q", "-Dmaven.test.skip=true", "spring-boot:run"]
+    depends_on:
+      db:
+        condition: service_healthy
+  tests:
+    image: python:3.12-alpine
+    working_dir: /tests
+    volumes:
+      - .:/tests
+    environment:
+      BASE_URL: http://backend:8080
+    command: ["python", "test_diary.py"]
+    depends_on:
+      - backend
+volumes:
+  maven-cache:

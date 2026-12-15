@@ -1,3 +1,4 @@
+import { compactSummary } from './summary.mjs'
 import { performance } from 'node:perf_hooks'
 import { mkdir, writeFile } from 'node:fs/promises'
 
@@ -70,5 +71,6 @@ const report = { run, base_url: base, model: 'closed loop; sequential requests p
 await mkdir('tests/load/results', { recursive: true })
 const output = `tests/load/results/${run}.json`
 await writeFile(output, JSON.stringify(report, null, 2))
+await writeFile('tests/load/results/latest-summary.json', JSON.stringify(compactSummary(report, output), null, 2) + '\n')
 console.log(JSON.stringify({ output, ...report.overall, throughput_rps: report.throughput_rps }, null, 2))
 if (samples.some(r => !r.ok) || failedJourneys) process.exitCode = 1

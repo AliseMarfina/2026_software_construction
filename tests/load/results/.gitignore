@@ -1,2 +1,7 @@
 2026-*.json
 .DS_Store
+
+backend.log
+latest-summary.json
+latest-series.json
+series-*.json
