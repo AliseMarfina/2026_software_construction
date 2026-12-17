@@ -1,0 +1,159 @@
+{
+  "started_at": "2026-12-17T04:48:23Z",
+  "commit": "dd2359cfaa3192ee1e15a0a9cecdaaa764a8e75d",
+  "environment": "local; backend and generator on same machine; isolated PostgreSQL tmpfs",
+  "off": "local stub; timeout 300ms; rate limit raised to 10000/min to isolate failure behavior",
+  "checks": [
+    {
+      "name": "persisted_products_under_load",
+      "metrics": {
+        "requests": 100,
+        "errors": 0,
+        "error_rate_percent": 0.0,
+        "timeouts": 0,
+        "timeout_rate_percent": 0.0,
+        "p95_ms": 11.64,
+        "p99_ms": 16.8,
+        "max_ms": 16.84,
+        "statuses": {
+          "200": 100
+        }
+      },
+      "external_calls": 0,
+      "passed": true
+    },
+    {
+      "name": "partial_local_fallback",
+      "status": 200,
+      "duration_ms": 6.05,
+      "passed": true
+    },
+    {
+      "name": "empty_local_503",
+      "status": 503,
+      "duration_ms": 5.98,
+      "passed": true
+    },
+    {
+      "name": "upstream_timeout_503",
+      "status": 503,
+      "duration_ms": 314.66,
+      "passed": true
+    },
+    {
+      "name": "upstream_recovery",
+      "status": 200,
+      "duration_ms": 39.6,
+      "passed": true
+    },
+    {
+      "name": "failure_logged",
+      "passed": true,
+      "warning_count": 3
+    },
+    {
+      "name": "diary_available_after_upstream_failure",
+      "passed": true
+    }
+  ],
+  "overload": [
+    {
+      "arrival_rate_rps": 5,
+      "scheduled_iterations": 50,
+      "dropped_iterations": 0,
+      "duration_seconds": 9.9,
+      "client_timeout_seconds": 2,
+      "max_in_flight": 128,
+      "requests": 50,
+      "errors": 0,
+      "error_rate_percent": 0.0,
+      "timeouts": 0,
+      "timeout_rate_percent": 0.0,
+      "p95_ms": 95.52,
+      "p99_ms": 96.89,
+      "max_ms": 96.89,
+      "statuses": {
+        "200": 50
+      }
+    },
+    {
+      "arrival_rate_rps": 20,
+      "scheduled_iterations": 200,
+      "dropped_iterations": 0,
+      "duration_seconds": 10.03,
+      "client_timeout_seconds": 2,
+      "max_in_flight": 128,
+      "requests": 200,
+      "errors": 0,
+      "error_rate_percent": 0.0,
+      "timeouts": 0,
+      "timeout_rate_percent": 0.0,
+      "p95_ms": 77.32,
+      "p99_ms": 83.01,
+      "max_ms": 88.42,
+      "statuses": {
+        "200": 200
+      }
+    },
+    {
+      "arrival_rate_rps": 60,
+      "scheduled_iterations": 600,
+      "dropped_iterations": 0,
+      "duration_seconds": 10.06,
+      "client_timeout_seconds": 2,
+      "max_in_flight": 128,
+      "requests": 600,
+      "errors": 0,
+      "error_rate_percent": 0.0,
+      "timeouts": 0,
+      "timeout_rate_percent": 0.0,
+      "p95_ms": 96.52,
+      "p99_ms": 103.89,
+      "max_ms": 119.32,
+      "statuses": {
+        "200": 600
+      }
+    },
+    {
+      "arrival_rate_rps": 200,
+      "scheduled_iterations": 2000,
+      "dropped_iterations": 1059,
+      "duration_seconds": 11.51,
+      "client_timeout_seconds": 2,
+      "max_in_flight": 128,
+      "requests": 941,
+      "errors": 0,
+      "error_rate_percent": 0.0,
+      "timeouts": 0,
+      "timeout_rate_percent": 0.0,
+      "p95_ms": 1611.81,
+      "p99_ms": 1646.61,
+      "max_ms": 1689.08,
+      "statuses": {
+        "200": 941
+      }
+    },
+    {
+      "arrival_rate_rps": 600,
+      "scheduled_iterations": 6000,
+      "dropped_iterations": 5048,
+      "duration_seconds": 11.53,
+      "client_timeout_seconds": 2,
+      "max_in_flight": 128,
+      "requests": 952,
+      "errors": 4,
+      "error_rate_percent": 0.42,
+      "timeouts": 4,
+      "timeout_rate_percent": 0.42,
+      "p95_ms": 1597.23,
+      "p99_ms": 1643.92,
+      "max_ms": 2001.45,
+      "statuses": {
+        "200": 948,
+        "0": 4
+      }
+    }
+  ],
+  "status": "passed",
+  "finished_at": "2026-12-17T04:50:19Z"
+}
