@@ -1,0 +1,279 @@
+{
+  "date": "2026-12-17",
+  "main_commit": "bb54727d4a9939e42090f1deb69b5ef8efb09698",
+  "method": "Non-merge commits reachable from origin/main; author aliases grouped by email; merged PRs grouped by author login",
+  "members": [
+    {
+      "name": "Мазунин М. К.",
+      "commits": 10,
+      "merged_prs": 7
+    },
+    {
+      "name": "Марфина А. Е.",
+      "commits": 18,
+      "merged_prs": 5
+    },
+    {
+      "name": "Тарасенко Н. Д.",
+      "commits": 15,
+      "merged_prs": 11
+    },
+    {
+      "name": "Шубина М. А.",
+      "commits": 7,
+      "merged_prs": 2
+    }
+  ],
+  "pull_requests": [
+    {
+      "author": {
+        "id": "U_kgDODD57sw",
+        "is_bot": false,
+        "login": "whoamidaissues",
+        "name": ""
+      },
+      "number": 35,
+      "title": "docs: add coursework report"
+    },
+    {
+      "author": {
+        "id": "U_kgDOE2sPlA",
+        "is_bot": false,
+        "login": "N1kTarYT",
+        "name": ""
+      },
+      "number": 33,
+      "title": "CI для тестов Java-бэкенда"
+    },
+    {
+      "author": {
+        "id": "U_kgDODD57sw",
+        "is_bot": false,
+        "login": "whoamidaissues",
+        "name": ""
+      },
+      "number": 31,
+      "title": "Add integration testing"
+    },
+    {
+      "author": {
+        "id": "U_kgDOCygijg",
+        "is_bot": false,
+        "login": "AliseMarfina",
+        "name": "Alise Marfina"
+      },
+      "number": 30,
+      "title": "Updated README.md (!draft)"
+    },
+    {
+      "author": {
+        "id": "U_kgDOCygijg",
+        "is_bot": false,
+        "login": "AliseMarfina",
+        "name": "Alise Marfina"
+      },
+      "number": 29,
+      "title": "Updated and moved Масштаб.md to doc/Масштаб.md"
+    },
+    {
+      "author": {
+        "id": "U_kgDOE2sPlA",
+        "is_bot": false,
+        "login": "N1kTarYT",
+        "name": ""
+      },
+      "number": 28,
+      "title": "test: expand backend coverage"
+    },
+    {
+      "author": {
+        "id": "U_kgDODD57sw",
+        "is_bot": false,
+        "login": "whoamidaissues",
+        "name": ""
+      },
+      "number": 27,
+      "title": "Add local load testing"
+    },
+    {
+      "author": {
+        "id": "U_kgDODD57sw",
+        "is_bot": false,
+        "login": "whoamidaissues",
+        "name": ""
+      },
+      "number": 26,
+      "title": "Update frontend UI and add period statistics"
+    },
+    {
+      "author": {
+        "id": "U_kgDOE2sPlA",
+        "is_bot": false,
+        "login": "N1kTarYT",
+        "name": ""
+      },
+      "number": 25,
+      "title": "test: add backend unit tests"
+    },
+    {
+      "author": {
+        "id": "U_kgDODD57sw",
+        "is_bot": false,
+        "login": "whoamidaissues",
+        "name": ""
+      },
+      "number": 24,
+      "title": "Frontend integration"
+    },
+    {
+      "author": {
+        "id": "U_kgDOE2sPlA",
+        "is_bot": false,
+        "login": "N1kTarYT",
+        "name": ""
+      },
+      "number": 23,
+      "title": "Realese 1"
+    },
+    {
+      "author": {
+        "id": "U_kgDOE2sPlA",
+        "is_bot": false,
+        "login": "N1kTarYT",
+        "name": ""
+      },
+      "number": 22,
+      "title": "diary not tested"
+    },
+    {
+      "author": {
+        "id": "U_kgDOCygijg",
+        "is_bot": false,
+        "login": "AliseMarfina",
+        "name": "Alise Marfina"
+      },
+      "number": 21,
+      "title": "New schema for MVP-Release"
+    },
+    {
+      "author": {
+        "id": "U_kgDODK6Sow",
+        "is_bot": false,
+        "login": "Maria-Mariaa",
+        "name": "Maria"
+      },
+      "number": 19,
+      "title": "Feature/products UI"
+    },
+    {
+      "author": {
+        "id": "U_kgDODD57sw",
+        "is_bot": false,
+        "login": "whoamidaissues",
+        "name": ""
+      },
+      "number": 17,
+      "title": "Frontend auth(not all)"
+    },
+    {
+      "author": {
+        "id": "U_kgDOE2sPlA",
+        "is_bot": false,
+        "login": "N1kTarYT",
+        "name": ""
+      },
+      "number": 16,
+      "title": "Backend/product"
+    },
+    {
+      "author": {
+        "id": "U_kgDOE2sPlA",
+        "is_bot": false,
+        "login": "N1kTarYT",
+        "name": ""
+      },
+      "number": 15,
+      "title": "Backend/auth"
+    },
+    {
+      "author": {
+        "id": "U_kgDOCygijg",
+        "is_bot": false,
+        "login": "AliseMarfina",
+        "name": "Alise Marfina"
+      },
+      "number": 14,
+      "title": "Create README.md for db"
+    },
+    {
+      "author": {
+        "id": "U_kgDOE2sPlA",
+        "is_bot": false,
+        "login": "N1kTarYT",
+        "name": ""
+      },
+      "number": 13,
+      "title": "skeleton"
+    },
+    {
+      "author": {
+        "id": "U_kgDODD57sw",
+        "is_bot": false,
+        "login": "whoamidaissues",
+        "name": ""
+      },
+      "number": 11,
+      "title": "C4 Context and Container diagrams"
+    },
+    {
+      "author": {
+        "id": "U_kgDODK6Sow",
+        "is_bot": false,
+        "login": "Maria-Mariaa",
+        "name": "Maria"
+      },
+      "number": 10,
+      "title": "UDA"
+    },
+    {
+      "author": {
+        "id": "U_kgDOE2sPlA",
+        "is_bot": false,
+        "login": "N1kTarYT",
+        "name": ""
+      },
+      "number": 8,
+      "title": "#5 add api contracts"
+    },
+    {
+      "author": {
+        "id": "U_kgDOCygijg",
+        "is_bot": false,
+        "login": "AliseMarfina",
+        "name": "Alise Marfina"
+      },
+      "number": 7,
+      "title": "Docs/er diagram"
+    },
+    {
+      "author": {
+        "id": "U_kgDOE2sPlA",
+        "is_bot": false,
+        "login": "N1kTarYT",
+        "name": ""
+      },
+      "number": 6,
+      "title": "#5 add Capacity planning"
+    },
+    {
+      "author": {
+        "id": "U_kgDOE2sPlA",
+        "is_bot": false,
+        "login": "N1kTarYT",
+        "name": ""
+      },
+      "number": 4,
+      "title": "Добавлены пользовательские сценарии"
+    }
+  ]
+}

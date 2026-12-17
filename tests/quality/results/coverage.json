@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-17",
+  "command": "bash mvnw clean '-Dtest=*,!BackendApplicationTests' org.jacoco:jacoco-maven-plugin:0.8.13:prepare-agent test org.jacoco:jacoco-maven-plugin:0.8.13:report",
+  "counters": {
+    "INSTRUCTION": {
+      "covered": 1588,
+      "missed": 315,
+      "percent": 83.45
+    },
+    "BRANCH": {
+      "covered": 70,
+      "missed": 16,
+      "percent": 81.4
+    },
+    "LINE": {
+      "covered": 301,
+      "missed": 55,
+      "percent": 84.55
+    },
+    "COMPLEXITY": {
+      "covered": 110,
+      "missed": 58,
+      "percent": 65.48
+    },
+    "METHOD": {
+      "covered": 83,
+      "missed": 42,
+      "percent": 66.4
+    },
+    "CLASS": {
+      "covered": 34,
+      "missed": 11,
+      "percent": 75.56
+    }
+  },
+  "tests": {
+    "tests": 41,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}
